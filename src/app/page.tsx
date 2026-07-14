@@ -41,7 +41,7 @@ const cards = [
 
 
 export default function Home() {
-const [openedCard, setOpenedCard] = useState(null);
+const [openedCard, setOpenedCard] = useState<(typeof cards)[number] | null>(null);
 const [packOpened, setPackOpened] = useState(false);
   return (
     <main className="min-h-screen p-8">
