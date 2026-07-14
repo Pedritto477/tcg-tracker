@@ -1,0 +1,142 @@
+"use client";
+
+import { useState } from "react";
+const cards = [
+  
+  {
+    name: "TEST KID",
+    set: "EB04-039",
+    price: "10000 Yen",
+    rarity: "SP",
+    image: "/kid.jpg",
+  },
+  {
+    name: "Tusk",
+    set: "Prismatic",
+    price: "∞",
+    rarity:"∞",
+    image: "/tusk.jpg.jpg",
+  },
+  {
+    name: "Gundam",
+    set: "GD02",
+    price: "109000$",
+    rarity: "LR",
+    image: "/kozak.jpg",
+
+  },
+  {
+    name: "Lach",
+    set: "Krakowskie",
+    price:"laska",
+    rarity:"1/1",
+    image: "/laska.jpg",
+},
+];
+
+  function getRandomCard() {
+  const random = Math.floor(Math.random() * cards.length);
+  return cards[random];
+}
+
+
+export default function Home() {
+const [openedCard, setOpenedCard] = useState(null);
+const [packOpened, setPackOpened] = useState(false);
+  return (
+    <main className="min-h-screen p-8">
+      <h1 className="text-4xl font-bold">
+        TCG Tracker
+      </h1>
+{!packOpened && (
+  <button
+    onClick={() => {
+      setOpenedCard(getRandomCard());
+      setPackOpened(true);
+    }}
+    className="mt-6 w-48 h-64 rounded-2xl bg-gradient-to-br from-red-600 to-purple-600 text-white font-bold cursor-pointer hover:scale-110 active:scale-95 transition duration-200 shadow-lg"
+  >
+    BOOSTER PACK
+  </button>
+)}
+  
+{openedCard && (
+  <div
+  key={openedCard.name}
+  className={`mt-8 w-64 rounded-2xl bg-zinc-900 p-4 shadow-lg animate-card ${
+    openedCard.rarity === "1/1"
+      ? "holo-card"
+      : ""
+  }`}
+>
+    <img
+      src={openedCard.image}
+      className="h-80 w-full rounded-xl object-cover"
+    />
+
+    <h2 className="mt-4 text-xl font-bold">
+      {openedCard.name}
+    </h2>
+
+    <p className="text-zinc-400">
+      {openedCard.set}
+    </p>
+
+    <p>
+      Rarity: {openedCard.rarity}
+    </p>
+
+    <p>
+      Cena: {openedCard.price}
+    </p>
+  </div>
+)}
+{openedCard && (
+  <button
+    onClick={() => {
+      setOpenedCard(null);
+      setPackOpened(false);
+    }}
+    className="mt-6 rounded-xl bg-blue-500 px-6 py-3 font-bold cursor-pointer hover:scale-105 transition"
+  >
+    OPEN AGAIN
+  </button>
+)}
+      <section className="mt-8 flex gap-6 flex-wrap">
+
+
+{cards.map((card) => (
+  <div
+    key={card.name}
+   className="w-64 rounded-2xl bg-zinc-900 p-4 shadow-lg hover:scale-105 transition"
+  >
+    <img
+  src={card.image}
+  className="h-80 w-full rounded-xl object-cover"
+/>
+    <h2 className="mt-4 text-xl font-bold">
+      {card.name}
+    </h2>
+
+    <p className="text-zinc-400">
+      {card.set}
+    </p>
+
+    <p className="mt-2">
+      Cena: {card.price}
+    </p>
+    <p className="text-yellow-400">
+  {card.rarity}
+</p>
+  </div>
+))}
+
+</section>
+        
+
+
+        
+      
+    </main>
+  );
+}
