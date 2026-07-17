@@ -1,38 +1,7 @@
 "use client";
-
+import Link from "next/link";
 import { useState } from "react";
-const cards = [
-  
-  {
-    name: "TEST KID",
-    set: "EB04-039",
-    price: "10000 Yen",
-    rarity: "SP",
-    image: "/kid.jpg",
-  },
-  {
-    name: "Tusk",
-    set: "Prismatic",
-    price: "∞",
-    rarity:"∞",
-    image: "/tusk.jpg.jpg",
-  },
-  {
-    name: "Gundam",
-    set: "GD02",
-    price: "109000$",
-    rarity: "LR",
-    image: "/kozak.jpg",
-
-  },
-  {
-    name: "Lach",
-    set: "Krakowskie",
-    price:"laska",
-    rarity:"1/1",
-    image: "/laska.jpg",
-},
-];
+import { cards } from "@/data/cards";
 
   function getRandomCard() {
   const random = Math.floor(Math.random() * cards.length);
@@ -43,13 +12,25 @@ const cards = [
 export default function Home() {
 const [openedCard, setOpenedCard] = useState<(typeof cards)[number] | null>(null);
 const [packOpened, setPackOpened] = useState(false);
+const [search, setSearch] = useState("");
   return (
     <main className="min-h-screen p-8">
       <h1 className="text-4xl font-bold">
         TCG Tracker
       </h1>
-{!packOpened && (
-  <button
+      <div className="mt-8 flex justify-center">
+      <input
+  type="text"
+  placeholder="Search card..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+  className="mt-8 w-80 rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-white outline-none focus:border-blue-500"
+/>
+</div>
+<div className="mt-8 flex justify-center">
+  {!packOpened && (
+  
+    <button
     onClick={() => {
       setOpenedCard(getRandomCard());
       setPackOpened(true);
@@ -59,8 +40,9 @@ const [packOpened, setPackOpened] = useState(false);
     BOOSTER PACK
   </button>
 )}
-  
+ </div> 
 {openedCard && (
+  
   <div
   key={openedCard.name}
   className={`mt-8 w-64 rounded-2xl bg-zinc-900 p-4 shadow-lg animate-card ${
@@ -102,14 +84,20 @@ const [packOpened, setPackOpened] = useState(false);
     OPEN AGAIN
   </button>
 )}
+
       <section className="mt-8 flex gap-6 flex-wrap">
 
 
-{cards.map((card) => (
-  <div
-    key={card.name}
-   className="w-64 rounded-2xl bg-zinc-900 p-4 shadow-lg hover:scale-105 transition"
-  >
+{cards
+  .filter((card) =>
+    card.name.toLowerCase().includes(search.toLowerCase())
+  )
+  .map((card) => (
+  <Link
+  href={`/cards/${card.id}`}
+  key={card.name}
+>
+  <div className="w-64 rounded-2xl bg-zinc-900 p-4 shadow-lg hover:scale-105 transition cursor-pointer">
     <img
   src={card.image}
   className="h-80 w-full rounded-xl object-cover"
@@ -129,6 +117,7 @@ const [packOpened, setPackOpened] = useState(false);
   {card.rarity}
 </p>
   </div>
+</Link>
 ))}
 
 </section>
